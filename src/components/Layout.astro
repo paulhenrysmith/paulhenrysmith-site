@@ -1,0 +1,54 @@
+---
+import "../site.css";
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  about?: boolean;
+}
+
+const { title, description, image = "golden-hour", about } = Astro.props;
+const email = "paul@paulsmith.zone";
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Paul Smith" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {Astro.site && <meta property="og:image" content={new URL(`/assets/${image}.webp`, Astro.site).href} />}
+    <meta property="og:type" content="website" />
+    <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" type="image/png" href="/P-favicon.png" />
+    <link rel="apple-touch-icon" href="/P-favicon.png" />
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <header class="wrap masthead">
+      <a class="identity" href="/">
+        <img class="wordmark" src="/assets/paul-smith-logo-transparent.png" width="2023" height="628" alt="Paul Smith" />
+        <span class="job">Product Designer</span>
+      </a>
+      <nav aria-label="Main">
+        <a href="/" aria-current={!about ? (Astro.url.pathname === "/" ? "page" : "true") : undefined}>Work</a>
+        <a href="/about/" aria-current={about ? "page" : undefined}>About</a>
+        <a class="external" href="/assets/paul-smith-resume.pdf" target="_blank" rel="noopener">Résumé</a>
+      </nav>
+    </header>
+    <main class="wrap" id="main">
+      <slot />
+    </main>
+    <footer class="wrap footer">
+      <a class="email" href={`mailto:${email}`}>{email}</a>
+      <nav aria-label="Social profiles">
+        <a class="external" href="https://www.linkedin.com/in/paulhenrysmith">LinkedIn</a>
+        <a class="external" href="https://github.com/paulhenrysmith">GitHub</a>
+      </nav>
+    </footer>
+  </body>
+</html>

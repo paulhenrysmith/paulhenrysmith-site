@@ -1,0 +1,48 @@
+---
+import Layout from "../../../components/Layout.astro";
+import { work } from "../../../work";
+
+const kartel = work.find(project => project.path === "projects/ai-creative-director")!;
+---
+<Layout
+  title="How we chose what to ship — Kartel · Paul Smith"
+  description="How we decided where the voice interview should lead, which artists to recommend and where to leave the next move to the artist."
+  image="kartel"
+>
+  <article class="reading">
+    <header class="project-header">
+      <div>
+        <p class="byline">Kartel <span>{kartel.year}</span></p>
+        <h1>How we chose what to ship</h1>
+      </div>
+      <div>
+        <p class="lead">Some clients looked through the portfolios and asked us to pick an artist for them. They couldn’t tell who was right for the job. Often they were still working out what the job was.</p>
+        <p class="result">That helped us decide where to start, and where to stop.</p>
+      </div>
+    </header>
+    <section class="narrative">
+      <h2>Getting to a brief</h2>
+      <div>
+        <p>Suppose a producer says they want something bold. Put “bold” on a form and the artist still has to work out what it means. In a conversation, you can ask.</p>
+        <blockquote>“Sounds like you’re aiming for something bold—do you want to lean more high-concept or product-focused?”</blockquote>
+        <p>I wrote the prompts so a producer could try out an idea, change their mind or ask the agent to brainstorm with them. I worked with our CTO and lead developer to capture what the client settled on, including anything they wanted to avoid.</p>
+        <a class="text-link external" href={kartel.action!.url} target="_blank" rel="noopener">{kartel.action!.label}</a>
+      </div>
+    </section>
+    <section class="narrative">
+      <h2>Who could do the work?</h2>
+      <div>
+        <p>A portfolio might show exactly the sensibility a client wanted. If the artist was booked through the deadline, an introduction would cost the client another round of calls.</p>
+        <p>We limited the shortlist to artists who could take the job. We ranked them by how closely their past work matched the brief and how well their rates fit the budget.</p>
+      </div>
+    </section>
+    <section class="narrative">
+      <h2>Who writes the proposal?</h2>
+      <div>
+        <p>We could use the brief, the artist’s portfolio and their past rates to draft a proposal. We left that out of the first release.</p>
+        <p>The client had already done the hard work of explaining the idea and could still walk away empty-handed. An available artist with a good lead had a reason to follow up. So we put our effort into getting the two of them to that first conversation and let the artist write the bid.</p>
+      </div>
+    </section>
+    <a class="reading-link" href={`/${kartel.path}/`}>Back to Creative briefs<span class="arrow" aria-hidden="true"></span></a>
+  </article>
+</Layout>

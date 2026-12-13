@@ -1,0 +1,100 @@
+---
+import Layout from "../components/Layout.astro";
+import Phone from "../components/Phone.astro";
+import Screen from "../components/Screen.astro";
+import ShoppingStory from "../components/ShoppingStory.astro";
+import { work } from "../work";
+
+export function getStaticPaths() {
+  return work.map((item, index) => ({
+    params: { project: item.path },
+    props: { item, next: work[(index + 1) % work.length] },
+  }));
+}
+const { item, next } = Astro.props;
+---
+<Layout title={`${item.title} — ${item.client} · Paul Smith`} description={item.lead} image={item.image}>
+  <article class="project">
+    <header class="project-header">
+      <div>
+        <p class="byline">{item.client} <span>{item.year}</span></p>
+        <h1>{item.title}</h1>
+        <p class="role">{item.role}</p>
+      </div>
+      <div>
+        <p class="lead">{item.lead}</p>
+        <p class="result">{item.result}</p>
+        {item.action && (
+          <a href={item.action.url} class="text-link external" target="_blank" rel="noopener">{item.action.label}</a>
+        )}
+      </div>
+    </header>
+    {item.feature === "shopping" ? (
+      <ShoppingStory image={item.image} alt={item.alt} />
+    ) : (
+      <figure>
+        <Screen image={item.image} alt={item.alt} hero />
+        {item.caption && <figcaption>{item.caption}</figcaption>}
+      </figure>
+    )}
+    {item.story.map((section) => (
+      <section class="story">
+        <div class="story-text">
+          <h2>{section.heading}</h2>
+          <p>{section.text}</p>
+          <p>{section.detail}</p>
+        </div>
+        {section.frames && (
+          <div class="stage handsets">
+            {section.frames.map(frame => <Phone {...frame} />)}
+          </div>
+        )}
+        {section.image && (
+          <figure>
+            <Screen image={section.image} alt={section.alt} />
+            <figcaption>{section.caption}</figcaption>
+          </figure>
+        )}
+        {section.quote && (
+          <figure class="quote">
+            <blockquote>“{section.quote}”</blockquote>
+            <figcaption>{section.caption}</figcaption>
+          </figure>
+        )}
+      </section>
+    ))}
+    {item.model && (
+      <section class="narrative" id="model-ux">
+        <h2>{item.model.heading}</h2>
+        <div>
+          {item.model.paragraphs.map(paragraph => <p>{paragraph}</p>)}
+        </div>
+      </section>
+    )}
+    {item.depth && <details>
+      <summary>{item.depthTitle}</summary>
+      <div class="depth">
+        {item.depth.map(paragraph => <p>{paragraph}</p>)}
+        {item.more && <a href={item.more.url} class="text-link external" target="_blank" rel="noopener">{item.more.label}</a>}
+      </div>
+    </details>}
+    {item.reading && (
+      <a class="reading-link" href={item.reading.url}>
+        {item.reading.label}<span class="arrow" aria-hidden="true"></span>
+      </a>
+    )}
+  </article>
+  <a class="next" href={`/${next.path}/`}>
+    <span>Next project</span><span class="arrow">{next.title}</span>
+  </a>
+  {!item.feature && <dialog class="viewer" aria-label="Enlarged project image">
+    <form method="dialog">
+      <button type="button" class="zoom-control" aria-pressed="false">Zoom in</button>
+      <button type="submit" autofocus>Close <span aria-hidden="true">×</span></button>
+    </form>
+    <div class="canvas" tabindex="0" role="region" aria-label="Project image">
+      <img src={`/assets/${item.image}.webp`} alt="" />
+    </div>
+  </dialog>}
+  <script is:inline src="/image-viewer.js" defer></script>
+</Layout>

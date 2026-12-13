@@ -1,0 +1,114 @@
+---
+interface Props {
+  image: string;
+  alt: string;
+}
+const { image, alt } = Astro.props;
+const choices = ["Just espresso", "Lattes or cappuccinos", "A bit of everything"];
+---
+<section class="coffee-story">
+  <div class="premise">
+    <h2>Where was the shopper?</h2>
+    <div>
+      <p>I designed the assistant to notice a possible concern and ask a question only the shopper could answer.</p>
+      <p>Suppose someone keeps comparing two espresso machines. With one, you froth the milk yourself. For $200 more, the other does it for you.</p>
+    </div>
+  </div>
+  <figure>
+    <img src={`/assets/${image}.webp`} alt={alt} width="1448" height="1086" />
+    <fieldset>
+      <legend>Quick question: What kind of coffee do you usually make?</legend>
+      <div class="answers">
+        {choices.map(choice => (
+          <label>
+            <input class="sr-only" type="radio" name="coffee" value={choice} />
+            <span>{choice}</span>
+          </label>
+        ))}
+        <input type="text" placeholder="In your own words…" aria-label="In your own words" autocomplete="off" />
+      </div>
+    </fieldset>
+    <figcaption>Illustrative shopping scenario</figcaption>
+  </figure>
+  <div class="resolution">
+    <p>A tap tells us what someone makes. Here’s what one shopper might add in their own words.</p>
+    <div>
+      <blockquote>“Cappuccinos. <span>Frothing the milk is my favorite part.”</span></blockquote>
+      <p>The assistant can now recommend the less expensive machine. The $200 upgrade would automate the part this shopper enjoys most.</p>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  // The example stays on the page. A typed answer replaces a preset and vice versa.
+  document.querySelector(".coffee-story fieldset").addEventListener("input", (event) => {
+    const group = event.currentTarget;
+    if (event.target.type === "radio") {
+      group.querySelector('input[type="text"]').value = "";
+    } else {
+      const choice = group.querySelector("input:checked");
+      if (choice) choice.checked = false;
+    }
+  });
+</script>
+
+<style>
+  .coffee-story { margin-bottom: var(--spacing); }
+  .premise, figure, .resolution {
+    display: grid;
+    grid-template-columns: 40% minmax(0, 1fr);
+    column-gap: clamp(40px, 6vw, 108px);
+  }
+  .premise {
+    border-top: 1px solid var(--line);
+    padding-top: calc(var(--spacing) * .72);
+  }
+  .premise p, .resolution p { font-size: clamp(18px, 1.42vw, 22px); line-height: 1.45; }
+  figure { align-items: center; margin-block: calc(var(--spacing) * .75); }
+  figure img { border-radius: 4px; }
+  fieldset, legend { min-width: 0; padding: 0; margin: 0; border: none; }
+  fieldset { max-width: 34rem; }
+  legend {
+    font-size: clamp(24px, 2.2vw, 34px);
+    font-weight: 535;
+    line-height: 1.2;
+    letter-spacing: -.033em;
+    text-wrap: balance;
+  }
+  .answers {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: 10px;
+    margin-top: 1.4em;
+  }
+  label { cursor: pointer; display: grid; position: relative; }
+  label:last-of-type, input[type="text"] { grid-column: 1 / -1; }
+  label span, input[type="text"] {
+    font: inherit;
+    font-size: clamp(16px, 1.25vw, 19px);
+    letter-spacing: -.015em;
+    line-height: 1.3;
+    min-height: 48px;
+    padding: .78em .55em;
+    border-radius: 8px;
+    border: 1px solid #838783;
+    color: var(--ink);
+  }
+  label span { display: grid; place-items: center; text-align: center; font-weight: 505; background: #f2f4f6; border-color: #c6ccd2; }
+  label:hover span { background: #f0f4fa; border-color: var(--link); }
+  input:checked + span { background: var(--link); border-color: var(--link); color: white; }
+  input:focus-visible + span { outline: 2px solid var(--link); outline-offset: 3px; }
+  input[type="text"] { width: 100%; min-width: 0; background: transparent; padding-inline: 1em; }
+  input[type="text"]::placeholder { color: var(--secondary); opacity: 1; }
+  blockquote { font-size: clamp(30px, 3vw, 46px); margin-bottom: .65em; }
+  blockquote span { display: block; color: var(--link); }
+  @media (max-width: 800px) {
+    .premise, figure, .resolution { grid-template-columns: minmax(0, 1fr); row-gap: 1.2em; }
+    figcaption { margin-top: 0; }
+    fieldset { max-width: none; }
+  }
+  @media (max-width: 420px) {
+    .answers { gap: 8px; }
+    label span { font-size: 15px; padding-inline: .3em; }
+  }
+</style>

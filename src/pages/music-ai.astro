@@ -1,0 +1,46 @@
+---
+import Layout from "../components/Layout.astro";
+import { work } from "../work";
+
+const cadenza = work.find(project => project.path === "projects/sonation")!;
+---
+<Layout
+  title="Music + AI — Paul Smith"
+  description="What makes a performance recognizably yours? Paul Smith on Cadenza and his ongoing experiments with generative music."
+  image="violin"
+>
+  <article class="reading">
+    <header class="bio">
+      <div>
+        <p class="byline">Ongoing research</p>
+        <h1>Music + AI</h1>
+        <p class="lead">Two violinists play the same eight bars. With your eyes closed, you can tell which one is playing. What gives it away?</p>
+      </div>
+      <img src="/assets/violin.webp" width="1200" height="790" alt="A violinist rehearsing with Cadenza on an iPad." />
+    </header>
+    <section class="narrative">
+      <h2>Following a soloist</h2>
+      <div>
+        <p>When we built <a href={`/${cadenza.path}/`}>Cadenza</a>, we wanted a musician practicing alone to have the pleasure of leading an ensemble. If you took a little extra time at the top of a phrase, the accompaniment would wait for you.</p>
+        <p>What interested me most was what happened the second time through. Once you knew the orchestra would wait, how long would you dare to hold that note?</p>
+        <a class="text-link external" href={cadenza.action!.url} target="_blank" rel="noopener">Watch a performance</a>
+      </div>
+    </section>
+    <section class="narrative">
+      <h2>What I listen for now</h2>
+      <div>
+        <p>I’ve been listening for two things in music made with generative models.</p>
+        <p>One is the identity of the player. Suppose I recognize a violinist by the way she approaches that high note. Would I still recognize her in a different piece? What would a model have to learn about her phrasing to carry that across?</p>
+        <p>The other is the effect of a choice over time. A melody returns after five minutes. Whether it comes as a surprise or a relief depends in part on how you played it the first time. Can a model make that connection?</p>
+      </div>
+    </section>
+    <section class="narrative">
+      <h2>The listening collection</h2>
+      <div>
+        <p>I’ve kept about 800 of the roughly 7,000 recordings I’ve generated so far. I use them to compare interpretations, listen for patterns and decide which questions deserve a closer look.</p>
+        <p>What interests me most is what a musician might do after hearing one. Would they pick up their instrument and try something new?</p>
+      </div>
+    </section>
+    <a class="reading-link" href={`/${cadenza.path}/`}>The Cadenza project<span class="arrow" aria-hidden="true"></span></a>
+  </article>
+</Layout>

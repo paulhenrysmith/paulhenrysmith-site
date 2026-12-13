@@ -1,0 +1,14 @@
+---
+interface Props {
+  image: string;
+  alt: string;
+  eager?: boolean;
+}
+
+const { image, alt, eager = false } = Astro.props;
+const Frame = alt ? "a" : "span";
+const url = `/assets/${image}.webp`;
+---
+<Frame class="phone" href={alt ? url : undefined} data-zoom={alt || undefined} aria-label={alt ? `Enlarge image. ${alt}` : undefined}>
+  <img src={url} width="860" height="1864" loading={eager ? "eager" : "lazy"} alt={alt} />
+</Frame>

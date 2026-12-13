@@ -1,0 +1,56 @@
+---
+import Layout from "../components/Layout.astro";
+import { work } from "../work";
+---
+<Layout
+  title="About Paul Smith — Senior product designer"
+  description="I’m a product designer, founder and former conductor based in San Francisco. My work spans photography, education, commerce and music."
+  image="paul"
+  about
+>
+  <section class="bio">
+    <div>
+      <h1>Paul Smith</h1>
+      <p class="lead">I’m a product designer, founder and former conductor in San Francisco.</p>
+      <p>I’ve designed products at Google, AWS and Pearson, built a music startup and shipped an iPhone photography coach.</p>
+      <div class="actions">
+        <a class="text-link external" href="mailto:paul@paulsmith.zone">Email me</a>
+        <a class="text-link external" href="/assets/paul-smith-resume.pdf" target="_blank" rel="noopener">Résumé</a>
+      </div>
+    </div>
+    <img src="/assets/paul.webp" width="1536" height="1024" alt="Paul Smith at the piano." />
+  </section>
+  <section class="narrative">
+    <h2>Learning to listen</h2>
+    <div>
+      <p>I studied conducting with Leonard Bernstein at Tanglewood and Sergiu Celibidache at the Curtis Institute. Sometimes Celibidache would stop the orchestra, look out into the hall at me and ask, “Why did I stop?”</p>
+      <p>I got pretty good at hearing what had gone wrong. Figuring out what would help the musicians play it differently took a lot longer.</p>
+      <p>At MIT’s AI Lab, I worked on how software could follow a musical line. Years later, I co-founded Sonation. We built <a href="/projects/sonation/">Cadenza</a>, an accompaniment that listens to the soloist. Once musicians realized it would follow them, they started taking chances with a phrase. That’s still one of my favorite things I’ve seen a product do.</p>
+      <p>These days I’m developing Black Note workshops for musicians and exploring a question in <a href="/music-ai/">music and AI</a>. What makes a performance recognizably yours?</p>
+    </div>
+  </section>
+  <figure class="group-photo">
+    <img src="/assets/sonation.webp" width="1880" height="990" alt="Yo-Yo Ma with Paul and the Sonation team." loading="lazy" />
+    <figcaption>Yo-Yo Ma and the Sonation team at the Harvard Innovation Lab.</figcaption>
+  </figure>
+  <section class="narrative" id="approach">
+    <h2>How I work</h2>
+    <div>
+      <p>I often start by asking what we’re making people remember, calculate, compare or guess that the product could handle for them.</p>
+      <p>At Pearson I watched a student hunt for a chart. She remembered a picture of a cat. She had no idea what to type into a search box.</p>
+      <p>That gave me something I could test. If students could see the illustrations as they skimmed a <a href="/projects/pearson-etext/">map of the book</a>, could they find their way back? And would that give them a reason to choose the digital edition?</p>
+      <p id="model-ux">With AI, I want to see what the model had to go on when it gave someone advice. At <a href="/work/shopper-confidence/#model-ux">Google</a>, what had the shopper actually told us? In <a href="/projects/wanderby/#model-ux">Wanderby</a>, could I see the very thing the model was pointing out in my photograph?</p>
+    </div>
+  </section>
+  <section class="further" aria-labelledby="experience">
+    <h2 id="experience">Selected experience</h2>
+    {[work[0], work[2], work[5], work[4], work[1], work[3]].map((project) => (
+      <a href={`/${project.path}/`} class="row position">
+        <span class="row-title">{project.client === "Independent" ? project.title : project.client}</span>
+        <span class="row-intro">{project.role}</span>
+        <span class="years">{project.year}</span>
+        <span class="arrow" aria-hidden="true"></span>
+      </a>
+    ))}
+  </section>
+</Layout>
