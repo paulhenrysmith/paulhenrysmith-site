@@ -37,7 +37,7 @@ const email = "paul@paulsmith.zone";
       <nav aria-label="Main">
         <a href="/" aria-current={!about ? (Astro.url.pathname === "/" ? "page" : "true") : undefined}>Work</a>
         <a href="/about/" aria-current={about ? "page" : undefined}>About</a>
-        <a class="external" href="/assets/paul-smith-resume.pdf" target="_blank" rel="noopener">Résumé</a>
+        <a href="/assets/paul-smith-resume.pdf" download="paul-smith-resume.pdf" aria-label="Download résumé (PDF)">Résumé</a>
       </nav>
     </header>
     <main class="wrap" id="main">
